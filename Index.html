@@ -1,0 +1,478 @@
+<!DOCTYPE html>  
+<html lang="zh-CN">  
+<head>  
+  <meta charset="UTF-8" />  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>  
+  <title>致小白熊🧸</title>  
+  <script src="https://cdn.tailwindcss.com"></script>  
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">  
+  <script>  
+    tailwind.config = {  
+      theme: {  
+        extend: {  
+          colors: {  
+            softPink: '#ffe9ee',  
+            warmBrown: '#6b4423',  
+            starGold: '#ffdd99'  
+          },  
+          fontFamily: {  
+            cute: ['"ZCOOL KuaiLe"', 'cursive']  
+          }  
+        }  
+      }  
+    }  
+  </script>  
+  <style type="text/tailwindcss">  
+    @layer utilities {  
+      .text-shadow {  
+        text-shadow: 0 0 8px #ffdd99;  
+      }  
+      .film-shadow {  
+        box-shadow: 0 4px 20px rgba(0,0,0,0.25);  
+      }  
+      .particle {  
+        position: absolute;  
+        border-radius: 999px;  
+        pointer-events: none;  
+      }  
+      .ring-animate {  
+        animation: flyRing 2.2s ease-in-out forwards;  
+      }  
+      @keyframes flyRing {  
+        0% { transform: translate(0,0) scale(1); opacity:1; }  
+        70% { transform: translate(120px,-180px) scale(0.85); opacity:0.9; }  
+        100% { transform: translate(210px,-260px) scale(0.65); opacity:0; }  
+      }  
+      .fadeInSlow {  
+        animation: fadeIn 1.5s ease forwards;  
+      }  
+      @keyframes fadeIn {  
+        from { opacity:0; transform: translateY(20px); }  
+        to { opacity:1; transform: translateY(0); }  
+      }  
+      .film-scroll {  
+        scroll-snap-type: x mandatory;  
+      }  
+      .film-item {  
+        scroll-snap-align: center;  
+      }  
+      .sparkle {  
+        animation: sparkle 1.4s infinite alternate;  
+      }  
+      @keyframes sparkle {  
+        0% { opacity:0.4; }  
+        100% { opacity:1; }  
+      }  
+      .page {  
+        display: none;  
+      }  
+      .page.active {  
+        display: flex;  
+      }  
+    }  
+  </style>  
+</head>  
+<body class="overflow-hidden bg-black text-white font-cute">  
+  <!-- BGM 自动播放，静音开局，点击页面后播放 -->  
+  <audio id="bgm" loop preload="auto">  
+    <source src="这里替换你的温柔纯音乐链接" type="audio/mpeg">  
+    
+  
+  <!-- 烟花画布 -->  
+  <canvas id="fireworkCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>  
+  
+  <!-- 封面页 Page1 -->  
+  <div id="page1" class="page active w-screen h-screen flex-col justify-center items-center bg-softPink text-warmBrown relative overflow-hidden">  
+    <div class="particle-container absolute inset-0"></div>  
+    <div class="text-center fadeInSlow px-6">  
+      <div class="text-7xl mb-6">🐶🧸</div>  
+      <h1 class="text-[clamp(1.8rem,7vw,2.8rem)] font-bold mb-4">致亲爱的小白熊🧸</h1>  
+      <p class="text-[clamp(1.2rem,4vw,1.6rem)]">From tyt</p>  
+      <div class="mt-12">  
+        <button onclick="nextPage()" class="px-8 py-3 rounded-full bg-warmBrown text-white text-lg sparkle">  
+          点开我们的回忆  
+        </button>  
+      </div>  
+    </div>  
+  </div>  
+  
+  <!-- 胶片回忆页 Page2 -->  
+  <div id="page2" class="page w-screen h-screen flex-col justify-center items-center bg-[#111] relative overflow-hidden">  
+    <h2 class="text-xl mb-4 mt-4 text-starGold text-shadow">我们的胶片回忆 🎞️</h2>  
+    <div class="w-full overflow-x-auto film-scroll flex gap-4 py-6 px-3 h-[72vh] items-center">  
+      <!-- 所有胶片照片，依次替换src -->  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换第一张单人围巾照片链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换餐厅合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换视频通话截图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换比心视频截图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换户外仰头合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换商场双人图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换猫猫贴纸图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换夜晚俯拍合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换操场夜晚合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换地铁自拍图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换拍立得链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换镜子睡衣自拍链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换黄叶树下单人链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换湖边锁屏截图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换黄叶贴贴合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换牵手比耶图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换柳树下贴贴链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换耳机盒牵手图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换暗环境合照链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+      <div class="film-item shrink-0 w-[68vw] h-[72vh] bg-white p-2 film-shadow rounded-lg flex flex-col">  
+        <div class="flex justify-between px-2 py-1 gap-1">  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+          <span class="w-3 h-3 rounded-full bg-gray-800"></span>  
+        </div>  
+        <img src="替换树林吻脸图链接" class="flex-1 object-cover rounded" alt="photo">  
+      </div>  
+    </div>  
+    <button onclick="nextPage()" class="mt-4 px-8 py-3 rounded-full bg-starGold text-black sparkle">  
+      继续往前走  
+    </button>  
+  </div>  
+  
+  <!-- 晶洞戒指互动页 Page3 西工大湖边背景 -->  
+  <div id="page3" class="page w-screen h-screen flex-col justify-center items-center relative overflow-hidden">  
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('替换西工大湖边背景图链接')"></div>  
+    <div class="particle-ring-container absolute inset-0 pointer-events-none"></div>  
+    <div id="stoneBox" onclick="openCrystal()" class="relative cursor-pointer">  
+      <img id="stoneImg" src="替换湖边石头抠图链接" class="w-[55vw]">  
+      <img id="crystalImg" src="替换打开蓝晶洞抠图链接" class="w-[55vw] hidden">  
+      <img id="ringImg" src="替换莫比乌斯对戒抠图链接" class="w-[32vw] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 hidden cursor-pointer" onclick="wearRing(event)">  
+      <img id="handImg" src="替换纤细左手抠图链接" class="w-[38vw] absolute right-6 top-[25vh] hidden">  
+    </div>  
+    <p class="absolute bottom-20 text-white text-shadow text-lg" id="ringTip">点击这块湖边的石头</p>  
+    <button id="toEndBtn" onclick="nextPage()" class="hidden absolute bottom-8 px-8 py-3 rounded-full bg-starGold text-black sparkle">  
+      最后的话  
+    </button>  
+  </div>  
+  
+  <!-- 求婚结尾页 Page4 -->  
+  <div id="page4" class="page w-screen h-screen flex-col justify-center items-center bg-gradient-to-b from-softPink to-pink-200 text-warmBrown relative overflow-hidden">  
+    <div class="particle-container absolute inset-0"></div>  
+    <div class="text-center fadeInSlow px-6">  
+      <div class="text-7xl mb-6">💍🧸</div>  
+      <h1 class="text-[clamp(1.7rem,7vw,2.6rem)] font-bold leading-relaxed">  
+        亲爱的，小白熊🧸<br>  
+        你愿意嫁给我么  
+      </h1>  
+      <div class="mt-10 flex gap-6 justify-center">  
+        <button onclick="startFirework()" class="px-8 py-3 rounded-full bg-warmBrown text-white text-xl">我愿意</button>  
+        <button class="px-8 py-3 rounded-full bg-white text-warmBrown border-2 border-warmBrown text-xl">再想想</button>  
+      </div>  
+    </div>  
+  </div>  
+  
+  <script>  
+    // 页面控制  
+    let currentPage = 1;  
+    const totalPage = 4;  
+    const pages = document.querySelectorAll('.page');  
+    const bgm = document.getElementById('bgm');  
+    document.body.addEventListener('click', ()=>{  
+      bgm.muted = false;  
+      bgm.play().catch(e=>{});  
+    }, {once:true})  
+  
+    function nextPage(){  
+      pages[currentPage-1].classList.remove('active');  
+      currentPage++;  
+      if(currentPage>totalPage) currentPage = totalPage;  
+      pages[currentPage-1].classList.add('active');  
+      createParticle();  
+    }  
+  
+    // 晶洞逻辑  
+    let crystalOpened = false;  
+    let ringFlyed = false;  
+    function openCrystal(){  
+      if(crystalOpened) return;  
+      crystalOpened = true;  
+      document.getElementById('stoneImg').classList.add('hidden');  
+      document.getElementById('crystalImg').classList.remove('hidden');  
+      document.getElementById('ringImg').classList.remove('hidden');  
+      document.getElementById('ringTip').innerText = "戒指藏在这里，点它";  
+      createRingParticle();  
+    }  
+    function wearRing(e){  
+      e.stopPropagation();  
+      if(ringFlyed) return;  
+      ringFlyed = true;  
+      const ring = document.getElementById('ringImg');  
+      ring.classList.add('ring-animate');  
+      setTimeout(()=>{  
+        ring.classList.add('hidden');  
+        document.getElementById('handImg').classList.remove('hidden');  
+        document.getElementById('ringTip').innerText = "戒指为你戴上啦";  
+        document.getElementById('toEndBtn').classList.remove('hidden');  
+        createRingParticle();  
+      },2200)  
+    }  
+  
+    // 粒子特效  
+    function createParticle(){  
+      const container = document.querySelector('.page.active .particle-container')  
+      if(!container) return;  
+      for(let i=0;i<35;i++){  
+        const p = document.createElement('div');  
+        p.className = "particle";  
+        const size = Math.random()*8+2;  
+        p.style.width = size+'px';  
+        p.style.height = size+'px';  
+        p.style.left = Math.random()*100 + '%';  
+        p.style.top = Math.random()*100 + '%';  
+        p.style.background = "#ffdd99";  
+        p.style.opacity = Math.random();  
+        container.appendChild(p);  
+        setTimeout(()=>p.remove(), 2500)  
+      }  
+    }  
+    function createRingParticle(){  
+      const container = document.getElementById('page3').querySelector('.particle-ring-container')  
+      for(let i=0;i<60;i++){  
+        const p = document.createElement('div');  
+        p.className = "particle";  
+        const size = Math.random()*10+3;  
+        p.style.width = size+'px';  
+        p.style.height = size+'px';  
+        p.style.left = "50%";  
+        p.style.top = "50%";  
+        p.style.background = "#fff8cc";  
+        p.style.boxShadow = "0 0 10px #ffdd99";  
+        container.appendChild(p);  
+        setTimeout(()=>p.remove(), 3000)  
+      }  
+    }  
+    // 封面初始化粒子  
+    createParticle();  
+  
+    // ========== 烟花特效代码 ==========  
+    const canvas = document.getElementById('fireworkCanvas');  
+    const ctx = canvas.getContext('2d');  
+    let w, h;  
+    let fireworks = [];  
+    let particles = [];  
+  
+    function resizeCanvas(){  
+      w = canvas.width = window.innerWidth;  
+      h = canvas.height = window.innerHeight;  
+    }  
+    resizeCanvas();  
+    window.addEventListener('resize', resizeCanvas);  
+  
+    class Firework {  
+      constructor(){  
+        this.x = w / 2;  
+        this.y = h;  
+        this.targetY = Math.random() * h * 0.4;  
+        this.speed = 6;  
+        this.color = `hsl(${Math.random()*60+10},100%,70%)`;  
+      }  
+      update(){  
+        this.y -= this.speed;  
+        if(this.y <= this.targetY){  
+          this.explode();  
+          return false;  
+        }  
+        return true;  
+      }  
+      draw(){  
+        ctx.beginPath();  
+        ctx.arc(this.x, this.y, 3, 0, Math.PI*2);  
+        ctx.fillStyle = this.color;  
+        ctx.fill();  
+      }  
+      explode(){  
+        for(let i=0;i<120;i++){  
+          particles.push(new Particle(this.x,this.y,this.color))  
+        }  
+      }  
+    }  
+    class Particle {  
+      constructor(x,y,color){  
+        this.x = x;  
+        this.y = y;  
+        const angle = Math.random() * Math.PI * 2;  
+        const speed = Math.random() * 6 + 2;  
+        this.vx = Math.cos(angle)*speed;  
+        this.vy = Math.sin(angle)*speed;  
+        this.alpha = 1;  
+        this.color = color;  
+        this.gravity = 0.04;  
+      }  
+      update(){  
+        this.x += this.vx;  
+        this.y += this.vy;  
+        this.vy += this.gravity;  
+        this.alpha -= 0.012;  
+      }  
+      draw(){  
+        ctx.beginPath();  
+        ctx.arc(this.x, this.y, 2, 0, Math.PI*2);  
+        ctx.fillStyle = this.color.replace('70%',`${this.alpha*100}%`);  
+        ctx.globalAlpha = this.alpha;  
+        ctx.fill();  
+        ctx.globalAlpha = 1;  
+      }  
+    }  
+    function animate(){  
+      requestAnimationFrame(animate);  
+      ctx.fillStyle = 'rgba(0,0,0,0.15)';  
+      ctx.fillRect(0,0,w,h);  
+      fireworks = fireworks.filter(fw=>{  
+        fw.draw();  
+        return fw.update();  
+      })  
+      particles = particles.filter(p=>{  
+        p.draw();  
+        p.update();  
+        return p.alpha>0;  
+      })  
+    }  
+    animate();  
+    function startFirework(){  
+      for(let k=0;k<8;k++){  
+        setTimeout(()=>{  
+          fireworks.push(new Firework())  
+        }, k*220)  
+      }  
+    }  
+  </script>  
+</body>  
+</html>  
